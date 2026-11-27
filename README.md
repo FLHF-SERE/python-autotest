@@ -68,6 +68,9 @@ python -m pytest test_posts_api.py --html=report.html --self-contained-html
 - 没有做鉴权、没有做并发/性能测试，属于功能层接口测试。
 - 下一步计划：接入真实登录接口，加 token 管理；用 Allure 替换 HTML 报告。
 
+#    ## 更新记录
+#    - 2026-11-27 完成初版，9 个用例全部通过
+
 ## 作者
 
 方楠 | 2026.11
