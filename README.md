@@ -22,24 +22,58 @@ python-autotest/
 ├── test_posts_api.py   # 测试用例（9 个）
 ├── conftest.py         # pytest 全局配置与公共 fixture
 ├── requirements.txt    # 依赖清单
+├── .venv/              # 项目独立虚拟环境（已 gitignore，不进仓库）
 ├── .gitignore          # 排除缓存和报告
 └── README.md
 ```
 
+## 环境准备
+
+项目使用 **venv 虚拟环境隔离依赖**，避免污染系统全局 Python。首次运行前创建：
+
+```bash
+# 1. 创建虚拟环境（基于 Python 3.14）
+py -3.14 -m venv .venv
+
+# 2. 安装依赖
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+> `.venv/` 已在 `.gitignore` 中排除，不会被提交到仓库。
+
 ## 怎么跑
 
 ```bash
-# 1. 安装依赖
-pip install -r requirements.txt
+# 方式一：先激活虚拟环境（PowerShell）
+.\.venv\Scripts\Activate.ps1
+pytest
 
-# 2. 跑全部用例（详细模式）
-python -m pytest test_posts_api.py -v
+# 方式二：不激活，直接调用虚拟环境里的解释器（推荐，最稳）
+.\.venv\Scripts\python.exe -m pytest
+```
 
-# 3. 只跑某个类
-python -m pytest test_posts_api.py::TestGetPost -v
+常用命令：
 
-# 4. 生成 HTML 报告
-python -m pytest test_posts_api.py --html=report.html --self-contained-html
+```bash
+# 跑全部用例（详细模式）
+.\.venv\Scripts\python.exe -m pytest test_posts_api.py -v
+
+# 只跑某个类
+.\.venv\Scripts\python.exe -m pytest test_posts_api.py::TestGetPost -v
+
+# 生成 HTML 报告
+.\.venv\Scripts\python.exe -m pytest test_posts_api.py --html=report.html --self-contained-html
+```
+
+> 若激活时报「无法加载文件，因为在此系统上禁止运行脚本」，先执行一次：
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+
+### PyCharm 配置
+
+`Settings → Project → Python Interpreter → Add Interpreter → Existing`，选择：
+
+```
+D:\python\python-autotest\.venv\Scripts\python.exe
 ```
 
 ## 用例设计说明
@@ -71,6 +105,7 @@ python -m pytest test_posts_api.py --html=report.html --self-contained-html
 ## 更新记录
 
 - 2026-11-27 完成初版，9 个用例全部通过
+- 2026-11-30 改用 venv 虚拟环境隔离依赖，README 补充环境准备与运行说明
 
 ## 作者
 
